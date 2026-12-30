@@ -66,6 +66,7 @@ def _insert_record(conn, payload: dict[str, Any]) -> int:
         "agendamento_carga",
         "agenda_gfl",
         "codigo_monitoramento",
+        "justificativa_selecao",
         "tipo_registro",
         "data_hora_registro",
         "usuario_registro",

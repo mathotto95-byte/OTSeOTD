@@ -23,6 +23,7 @@ EDITABLE_FIELDS = [
     "agendamento_carga",
     "agenda_gfl",
     "codigo_monitoramento",
+    "justificativa_selecao",
 ]
 
 
@@ -87,6 +88,7 @@ def montar_payload(
     agendamento_carga: object,
     agenda_gfl: object,
     codigo_monitoramento: object,
+    justificativa_selecao: object = "",
 ) -> dict[str, str]:
     return {
         "previsao_carga": normalizar_data(previsao_carga),
@@ -94,6 +96,7 @@ def montar_payload(
         "agendamento_carga": normalizar_texto(agendamento_carga),
         "agenda_gfl": normalizar_texto(agenda_gfl),
         "codigo_monitoramento": normalizar_codigo_monitoramento(codigo_monitoramento),
+        "justificativa_selecao": normalizar_texto(justificativa_selecao),
     }
 
 

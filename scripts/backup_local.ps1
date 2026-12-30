@@ -23,8 +23,8 @@ try {
         Invoke-WebRequest -Uri $sourceUrl -OutFile $tempFile -UseBasicParsing
     }
     $payload = Get-Content -Raw -Path $tempFile | ConvertFrom-Json
-    if ($payload.schema -ne 'ots_otd_backup_v1' -or $null -eq $payload.rows) {
-        throw 'Arquivo baixado nao e um backup OTS/OTD valido.'
+    if ($payload.schema -ne 'ots_otd_backup_v1' -or $null -eq $payload.rows -or @($payload.rows).Count -eq 0) {
+        throw 'Arquivo baixado nao e um backup OTS/OTD valido ou esta vazio.'
     }
 
     Copy-Item -LiteralPath $tempFile -Destination $latestFile -Force
